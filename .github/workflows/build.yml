@@ -65,7 +65,7 @@ jobs:
         run: |
           sed -i 's#android:label="our_chat"#android:label="Ma3 Ba3d"#' android/app/src/main/AndroidManifest.xml
           dart run flutter_launcher_icons
-      - run: flutter build apk --release --build-number=${{ github.run_number }} --dart-define=BUILD=${{ github.run_number }} --dart-define=TURN_URL=${{ secrets.TURN_URL }} --dart-define=TURN_USER=${{ secrets.TURN_USER }} --dart-define=TURN_PASS=${{ secrets.TURN_PASS }}
+      - run: flutter build apk --release --build-number=${{ github.run_number }} --dart-define=BUILD=${{ github.run_number }} --dart-define='TURN_URL=turn:free.expressturn.com:3478,turn:free.expressturn.com:3478?transport=tcp' --dart-define='TURN_USER=000000002114227659' --dart-define='TURN_PASS=8tFLkHq1CmJnczH57pBUC87IJm0='
       - uses: actions/upload-artifact@v4
         with:
           name: our-chat-apk
@@ -75,6 +75,6 @@ jobs:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
         run: |
           if [ -z "$DEPLOY_KEY" ]; then echo "::warning::DEPLOY_KEY is not set, update not sent"; exit 0; fi
-          SERVER=$(grep -o "http://[0-9.]*:[0-9]*" lib/api.dart | head -1)
+          SERVER=http://78.154.103.17:16096
           curl --fail-with-body --max-time 280 -X PUT "$SERVER/update/apk?build=${{ github.run_number }}" \
             -H "x-deploy-key: $DEPLOY_KEY" -H "Content-Type: application/octet-stream" -T build/app/outputs/flutter-apk/app-release.apk
