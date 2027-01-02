@@ -6,7 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack the project zip
-        run: if [ -f our_chat.zip ]; then unzip -o our_chat.zip -x '.github/*'; fi
+        run: |
+          shopt -s nullglob
+          z=(our_chat*.zip)
+          if [ ${#z[@]} -ne 1 ]; then echo "::error::Expected one our_chat*.zip, found ${#z[@]}"; exit 1; fi
+          unzip -o "${z[0]}" -x '.github/*'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
